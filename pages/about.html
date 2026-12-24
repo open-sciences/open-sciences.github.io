@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Open Science — Concept-Driven Biology & Chemistry Learning</title>
+<link rel="stylesheet" href="../css/style.css">
+    
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+<script src="../js/theme.js"></script>
+    
+
+    <!-- Marked.js CDN for parsing Markdown (.md) Blog Posts -->
+    
+
+    
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-300 min-h-screen flex flex-col" data-root="../" data-page="about">
+<main id="site-main" class="flex-grow science-grid relative">
+<!-- Notification Toast -->
+        <div id="toast" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300 translate-y-4 opacity-0">
+            <div class="bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-5 py-3 rounded-2xl shadow-xl flex items-center gap-3 text-sm font-medium">
+                <span class="w-2.5 h-2.5 rounded-full bg-teal-400"></span>
+                <span id="toast-message">Action completed</span>
+            </div>
+        </div>
+
+        <section id="view-about" class="spa-view animate-fade-in">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <div class="bg-white dark:bg-slate-900 rounded-3xl p-8 sm:p-12 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+                    <span class="text-xs font-bold uppercase tracking-widest text-teal-600 dark:text-teal-400">About Open Science</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-2">
+                        Making Science Accessible, Logical & Concept-Driven
+                    </h2>
+                    <p class="mt-5 text-slate-600 dark:text-slate-300 leading-relaxed text-base sm:text-lg">
+                        Open Science was created with a simple belief: students don't struggle with Biology and Chemistry because the subjects are too hard — they struggle when concepts are taught as isolated facts to memorize rather than connected systems to understand.
+                    </p>
+
+                    <div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/60 dark:border-slate-700/60">
+                            <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white flex items-center gap-2">
+                                <span class="text-teal-600 dark:text-teal-400">🧬</span> Biology Focus
+                            </h3>
+                            <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                                From Genetics and Cell Biology to Human Physiology and Molecular mechanisms — built with clear diagrams, high-yield summaries, and exam-oriented MCQs.
+                            </p>
+                        </div>
+                        <div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/60 dark:border-slate-700/60">
+                            <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white flex items-center gap-2">
+                                <span class="text-indigo-600 dark:text-indigo-400">⚗️</span> Chemistry Focus
+                            </h3>
+                            <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                                Physical, Organic, and Inorganic Chemistry taught through intuition: understanding <em>why</em> reactions proceed, how thermodynamics governs equilibrium, and how to solve problems fast.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="mt-10 pt-8 border-t border-slate-200 dark:border-slate-800">
+                        <h3 class="font-display font-bold text-xl text-slate-900 dark:text-white mb-4">Our Teaching Methodology</h3>
+                        <ul class="space-y-3 text-sm sm:text-base text-slate-600 dark:text-slate-300">
+                            <li class="flex items-start gap-3">
+                                <span class="w-6 h-6 rounded-full bg-teal-100 dark:bg-teal-900/60 text-teal-700 dark:text-teal-300 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">1</span>
+                                <span><strong>First-Principles Notes:</strong> Concise Markdown articles that break complex chapters into digestible mental models.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="w-6 h-6 rounded-full bg-indigo-100 dark:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">2</span>
+                                <span><strong>Active Recall Testing:</strong> Self-contained HTML mock tests that provide immediate feedback and scoring.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="w-6 h-6 rounded-full bg-teal-100 dark:bg-teal-900/60 text-teal-700 dark:text-teal-300 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">3</span>
+                                <span><strong>Distraction-Free Interface:</strong> Fast, lightweight, and works seamlessly on both mobile phones and laptops.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+</main>
+<script src="../js/layout.js"></script>
+<script src="../js/data.js"></script>
+<script src="../js/app.js"></script>
+</body>
+</html>

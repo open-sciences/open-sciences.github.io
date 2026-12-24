@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Open Science — Concept-Driven Biology & Chemistry Learning</title>
+<link rel="stylesheet" href="../css/style.css">
+    
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+<script src="../js/theme.js"></script>
+    
+
+    <!-- Marked.js CDN for parsing Markdown (.md) Blog Posts -->
+    
+
+    
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-300 min-h-screen flex flex-col" data-root="../" data-page="tests">
+<main id="site-main" class="flex-grow science-grid relative">
+<!-- Notification Toast -->
+        <div id="toast" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300 translate-y-4 opacity-0">
+            <div class="bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-5 py-3 rounded-2xl shadow-xl flex items-center gap-3 text-sm font-medium">
+                <span class="w-2.5 h-2.5 rounded-full bg-teal-400"></span>
+                <span id="toast-message">Action completed</span>
+            </div>
+        </div>
+
+        <section id="view-tests" class="spa-view animate-fade-in">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <!-- Header & Upload HTML Test -->
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">Practice & Assessment</span>
+                        <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-1">Mock Test Hub</h2>
+                        <p class="text-slate-600 dark:text-slate-400 mt-2 max-w-xl text-sm sm:text-base">
+                            Take interactive Biology & Chemistry mock tests right inside your browser, or upload your own standalone <code>.html</code> test file to run it safely.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-3">
+                        
+                    </div>
+                </div>
+
+                <!-- Category Tabs -->
+                <div class="flex items-center gap-2 mb-8 overflow-x-auto no-scrollbar pb-1">
+                    <button onclick="filterTests('all')" data-filter="all" class="test-filter-btn px-5 py-2 rounded-full text-sm font-semibold transition-all bg-slate-900 text-white dark:bg-white dark:text-slate-900">All Tests</button>
+                    <button onclick="filterTests('biology')" data-filter="biology" class="test-filter-btn px-5 py-2 rounded-full text-sm font-semibold transition-all bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-teal-400">🧬 Biology</button>
+                    <button onclick="filterTests('chemistry')" data-filter="chemistry" class="test-filter-btn px-5 py-2 rounded-full text-sm font-semibold transition-all bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-indigo-400">⚗️ Chemistry</button>
+                </div>
+
+                <!-- Mock Test Cards Grid -->
+                <div id="tests-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Populated dynamically by JS -->
+                </div>
+            </div>
+        </section><!-- ==================== MODAL: HTML MOCK TEST RUNNER ==================== -->
+    <div id="test-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-2 sm:p-5 bg-slate-950/75 backdrop-blur-sm">
+        <div class="bg-white dark:bg-slate-900 w-full max-w-5xl h-[90vh] rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 flex flex-col overflow-hidden animate-slide-up">
+            <!-- Runner Top Bar -->
+            <div class="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-4 bg-slate-50 dark:bg-slate-800/70">
+                <div class="flex items-center gap-3 overflow-hidden">
+                    <span id="runner-subject-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider shrink-0"></span>
+                    <h3 id="runner-title" class="font-display font-bold text-sm sm:text-base text-slate-900 dark:text-white truncate"></h3>
+                </div>
+                <button onclick="closeTestModal()" class="px-3 py-1.5 rounded-xl bg-slate-200 hover:bg-slate-300 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-800 dark:text-slate-100 text-xs font-semibold flex items-center gap-1.5 transition-colors shrink-0">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                    Close Test
+                </button>
+            </div>
+            <!-- Sandboxed Iframe for Safe HTML Mock Test Execution -->
+            <iframe id="test-iframe" class="w-full flex-grow bg-white" sandbox="allow-scripts allow-forms allow-modals"></iframe>
+        </div>
+    </div>
+
+    
+</main>
+<script src="../js/layout.js"></script>
+<script src="../js/data.js"></script>
+<script src="../js/app.js"></script>
+</body>
+</html>

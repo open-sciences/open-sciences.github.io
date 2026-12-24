@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Open Science — Concept-Driven Biology & Chemistry Learning</title>
+<link rel="stylesheet" href="../css/style.css">
+    
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+<script src="../js/theme.js"></script>
+    
+
+    <!-- Marked.js CDN for parsing Markdown (.md) Blog Posts -->
+    
+
+    
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-300 min-h-screen flex flex-col" data-root="../" data-page="blog">
+<main id="site-main" class="flex-grow science-grid relative">
+<!-- Notification Toast -->
+        <div id="toast" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300 translate-y-4 opacity-0">
+            <div class="bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-5 py-3 rounded-2xl shadow-xl flex items-center gap-3 text-sm font-medium">
+                <span class="w-2.5 h-2.5 rounded-full bg-teal-400"></span>
+                <span id="toast-message">Action completed</span>
+            </div>
+        </div>
+
+        <section id="view-blog" class="spa-view animate-fade-in">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <!-- Header & Upload Button -->
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-widest text-teal-600 dark:text-teal-400">Science Notes & Articles</span>
+                        <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-1">Open Science Blog</h2>
+                        <p class="text-slate-600 dark:text-slate-400 mt-2 max-w-xl text-sm sm:text-base">
+                            Browse concept breakdowns written in Markdown.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-3">
+                        
+                    </div>
+                </div>
+
+                <!-- Blog Post Grid -->
+                <div id="blog-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Populated dynamically by JS -->
+                </div>
+            </div>
+        </section><!-- ==================== MODAL: BLOG READER (.md) ==================== -->
+    <div id="blog-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm">
+        <div class="bg-white dark:bg-slate-900 w-full max-w-3xl max-h-[90vh] rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 flex flex-col overflow-hidden animate-slide-up">
+            <!-- Modal Header -->
+            <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-4 bg-slate-50/70 dark:bg-slate-800/50">
+                <div class="flex items-center gap-2.5 overflow-hidden">
+                    <span id="modal-blog-badge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-teal-100 text-teal-800 dark:bg-teal-900/60 dark:text-teal-300 shrink-0">Article</span>
+                    <span id="modal-blog-date" class="text-xs text-slate-500 dark:text-slate-400 truncate"></span>
+                </div>
+                <button onclick="closeBlogModal()" class="p-2 rounded-xl hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-400 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <!-- Modal Content -->
+            <div class="p-6 sm:p-8 overflow-y-auto flex-grow">
+                <div id="modal-blog-content" class="markdown-body text-slate-700 dark:text-slate-200"></div>
+            </div>
+        </div>
+    </div>
+
+    
+</main>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script src="../js/layout.js"></script>
+<script src="../js/data.js"></script>
+<script src="../js/app.js"></script>
+</body>
+</html>
