@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Cell Biology & Genetics Quick Quiz</title>
+<meta name="questions" content="3 MCQs">
+<meta name="duration" content="5 mins">
+<meta charset="UTF-8">
+<style>
+  body { font-family: system-ui, sans-serif; padding: 24px; background: #f8fafc; color: #0f172a; max-width: 680px; margin: auto; }
+  h2 { color: #0d9488; margin-top: 0; }
+  .q { background: #fff; padding: 16px 20px; border-radius: 12px; margin-bottom: 16px; border: 1px solid #e2e8f0; }
+  label { display: block; padding: 8px 10px; margin-top: 6px; border-radius: 8px; cursor: pointer; background: #f1f5f9; font-size: 14px; }
+  label:hover { background: #e2e8f0; }
+  button { background: #0d9488; color: #fff; border: none; padding: 12px 24px; border-radius: 10px; font-weight: 600; cursor: pointer; font-size: 15px; }
+  button:hover { background: #0f766e; }
+  #res { margin-top: 16px; padding: 14px; border-radius: 10px; font-weight: 600; display: none; }
+</style>
+</head>
+<body>
+  <h2>🧬 Biology Mock Test: Cell & Genetics</h2>
+  <form id="quiz">
+    <div class="q">
+      <strong>1. Which organelle is responsible for ATP synthesis?</strong>
+      <label><input type="radio" name="q1" value="a"> Ribosome</label>
+      <label><input type="radio" name="q1" value="b"> Mitochondria</label>
+      <label><input type="radio" name="q1" value="c"> Golgi apparatus</label>
+    </div>
+    <div class="q">
+      <strong>2. Hemophilia is inherited as which type of trait?</strong>
+      <label><input type="radio" name="q2" value="a"> X-linked recessive</label>
+      <label><input type="radio" name="q2" value="b"> Autosomal dominant</label>
+      <label><input type="radio" name="q2" value="c"> Y-linked trait</label>
+    </div>
+    <div class="q">
+      <strong>3. During which phase of mitosis do chromosomes align at the equator?</strong>
+      <label><input type="radio" name="q3" value="a"> Prophase</label>
+      <label><input type="radio" name="q3" value="b"> Anaphase</label>
+      <label><input type="radio" name="q3" value="c"> Metaphase</label>
+    </div>
+    <button type="button" onclick="grade()">Submit Answers</button>
+  </form>
+  <div id="res"></div>
+  <script>
+    function grade() {
+      const ans = { q1: 'b', q2: 'a', q3: 'c' };
+      let score = 0;
+      for (let k in ans) {
+        const sel = document.querySelector('input[name="'+k+'"]:checked');
+        if (sel && sel.value === ans[k]) score++;
+      }
+      const r = document.getElementById('res');
+      r.style.display = 'block';
+      r.style.background = '#ccfbf1';
+      r.style.color = '#115e59';
+      r.textContent = 'You scored ' + score + ' / 3! (' + Math.round((score/3)*100) + '%)';
+    }
+  </script>
+</body>
+</html>
