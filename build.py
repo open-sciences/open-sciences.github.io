@@ -1,4 +1,4 @@
-"""Run after adding or removing a post or test:  python build.py"""
+"""Run after adding okay or removing a post or test:  python build.py"""
 import json, re
 from pathlib import Path
 
