@@ -1,59 +1,147 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>Cell Biology & Genetics Quick Quiz</title>
-<meta name="questions" content="3 MCQs">
-<meta name="duration" content="5 mins">
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Biology Mock Test — 50 Questions</title>
+<meta name="questions" content="50 MCQs">
+<meta name="duration" content="15 mins">
 <style>
-  body { font-family: system-ui, sans-serif; padding: 24px; background: #f8fafc; color: #0f172a; max-width: 680px; margin: auto; }
-  h2 { color: #0d9488; margin-top: 0; }
-  .q { background: #fff; padding: 16px 20px; border-radius: 12px; margin-bottom: 16px; border: 1px solid #e2e8f0; }
-  label { display: block; padding: 8px 10px; margin-top: 6px; border-radius: 8px; cursor: pointer; background: #f1f5f9; font-size: 14px; }
-  label:hover { background: #e2e8f0; }
-  button { background: #0d9488; color: #fff; border: none; padding: 12px 24px; border-radius: 10px; font-weight: 600; cursor: pointer; font-size: 15px; }
-  button:hover { background: #0f766e; }
-  #res { margin-top: 16px; padding: 14px; border-radius: 10px; font-weight: 600; display: none; }
+:root { color-scheme: light; --accent:#0d9488; --ink:#17212b; --muted:#5b6773; --line:#dce5e8; --bg:#f3f7f7; }
+* { box-sizing:border-box; }
+body { margin:0; padding:16px; background:var(--bg); color:var(--ink); font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; line-height:1.5; }
+.wrap { width:100%; max-width:680px; margin:0 auto; }
+header { margin:4px 0 16px; }
+h1 { font-size:1.55rem; line-height:1.2; margin:0 0 6px; }
+.sub { color:var(--muted); margin:0; font-size:.95rem; }
+.status { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; padding:12px 14px; background:#e4f4f2; border-radius:12px; margin:14px 0; font-weight:650; }
+.card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px; margin:12px 0; box-shadow:0 2px 8px rgba(20,50,55,.04); }
+.qhead { font-weight:700; margin:0 0 12px; }
+.num { color:var(--accent); margin-right:6px; }
+.option { display:flex; gap:10px; align-items:flex-start; border:1px solid var(--line); border-radius:10px; padding:10px 12px; margin:8px 0; cursor:pointer; }
+.option:hover { border-color:var(--accent); background:#f5fbfa; }
+.option input { margin-top:4px; accent-color:var(--accent); }
+.option.correct { border-color:#16834a; background:#edf9f1; }
+.option.wrong { border-color:#c24141; background:#fff1f1; }
+.feedback { display:none; margin-top:12px; padding:11px 12px; border-radius:10px; background:#f1f5f9; font-size:.93rem; }
+.feedback.show { display:block; }
+.feedback strong { display:block; margin-bottom:3px; }
+.actions { display:flex; gap:10px; flex-wrap:wrap; margin:18px 0; }
+button { border:0; border-radius:10px; padding:12px 18px; font:inherit; font-weight:700; cursor:pointer; }
+#submit { background:var(--accent); color:white; }
+#retake { background:#e5e9ed; color:var(--ink); display:none; }
+button:focus-visible, input:focus-visible { outline:3px solid #99d5cf; outline-offset:2px; }
+#result { display:none; background:white; border:1px solid var(--line); border-radius:14px; padding:16px; margin:16px 0; }
+#result h2 { margin:0 0 5px; font-size:1.2rem; }
+.small { color:var(--muted); font-size:.9rem; }
+@media (max-width:420px) { body { padding:12px; } .card { padding:13px; } h1 { font-size:1.35rem; } }
 </style>
 </head>
 <body>
-  <h2>🧬 Biology Mock Test: Cell & Genetics</h2>
-  <form id="quiz">
-    <div class="q">
-      <strong>1. Which organelle is responsible for ATP synthesis?</strong>
-      <label><input type="radio" name="q1" value="a"> Ribosome</label>
-      <label><input type="radio" name="q1" value="b"> Mitochondria</label>
-      <label><input type="radio" name="q1" value="c"> Golgi apparatus</label>
-    </div>
-    <div class="q">
-      <strong>2. Hemophilia is inherited as which type of trait?</strong>
-      <label><input type="radio" name="q2" value="a"> X-linked recessive</label>
-      <label><input type="radio" name="q2" value="b"> Autosomal dominant</label>
-      <label><input type="radio" name="q2" value="c"> Y-linked trait</label>
-    </div>
-    <div class="q">
-      <strong>3. During which phase of mitosis do chromosomes align at the equator?</strong>
-      <label><input type="radio" name="q3" value="a"> Prophase</label>
-      <label><input type="radio" name="q3" value="b"> Anaphase</label>
-      <label><input type="radio" name="q3" value="c"> Metaphase</label>
-    </div>
-    <button type="button" onclick="grade()">Submit Answers</button>
-  </form>
-  <div id="res"></div>
-  <script>
-    function grade() {
-      const ans = { q1: 'b', q2: 'a', q3: 'c' };
-      let score = 0;
-      for (let k in ans) {
-        const sel = document.querySelector('input[name="'+k+'"]:checked');
-        if (sel && sel.value === ans[k]) score++;
-      }
-      const r = document.getElementById('res');
-      r.style.display = 'block';
-      r.style.background = '#ccfbf1';
-      r.style.color = '#115e59';
-      r.textContent = 'You scored ' + score + ' / 3! (' + Math.round((score/3)*100) + '%)';
-    }
-  </script>
+<main class="wrap">
+<header>
+<h1>Biology Mock Test</h1>
+<p class="sub">General Biology · Mixed topics · 50 multiple-choice questions</p>
+</header>
+<div class="status" aria-live="polite"><span>⏱ Time left: <span id="timer">15:00</span></span><span id="progress">Answered: 0 / 50</span></div>
+<div id="questions"></div>
+<section id="result" aria-live="polite">
+<h2 id="score"></h2>
+<p id="summary" class="small"></p>
+<p>Review the marked answers and explanations below.</p>
+</section>
+<div class="actions">
+<button id="submit" type="button">Submit test</button>
+<button id="retake" type="button">Retake test</button>
+</div>
+<p class="small">Choose one answer for each question. Submitting early ends the timer.</p>
+</main>
+<script>
+const questions = [{"q": "Which organelle is the main site of aerobic respiration in eukaryotic cells?", "o": ["Ribosome", "Mitochondrion", "Golgi apparatus", "Vacuole"], "a": 1, "e": "Mitochondria contain the machinery for aerobic respiration and ATP production."}, {"q": "Which structure controls the movement of substances into and out of a cell?", "o": ["Cell membrane", "Cell wall", "Nucleus", "Cytoplasm"], "a": 0, "e": "The selectively permeable cell membrane regulates what enters and leaves the cell."}, {"q": "Which molecule carries genetic information in most organisms?", "o": ["Starch", "DNA", "Cellulose", "Triglyceride"], "a": 1, "e": "DNA stores hereditary information in its sequence of nucleotides."}, {"q": "What is the basic unit of life?", "o": ["Organ", "Tissue", "Cell", "Organ system"], "a": 2, "e": "The cell is the smallest unit capable of carrying out life processes."}, {"q": "Where does photosynthesis take place in plant cells?", "o": ["Mitochondria", "Chloroplasts", "Ribosomes", "Nucleus"], "a": 1, "e": "Chloroplasts contain chlorophyll and the structures where photosynthesis occurs."}, {"q": "Which gas is taken in by plants during photosynthesis?", "o": ["Oxygen", "Nitrogen", "Carbon dioxide", "Hydrogen"], "a": 2, "e": "Plants use carbon dioxide and water to make sugars during photosynthesis."}, {"q": "Which substance is released as a by-product of photosynthesis?", "o": ["Oxygen", "Carbon monoxide", "Methane", "Ammonia"], "a": 0, "e": "Oxygen is released when water molecules are split during the light-dependent reactions."}, {"q": "What is the main function of red blood cells?", "o": ["Fight infection", "Transport oxygen", "Produce hormones", "Digest nutrients"], "a": 1, "e": "Haemoglobin in red blood cells binds and transports oxygen."}, {"q": "Which blood component helps in clotting?", "o": ["Platelets", "Red blood cells", "Plasma water", "Neurons"], "a": 0, "e": "Platelets help form clots that limit blood loss after injury."}, {"q": "Which organ pumps blood around the human body?", "o": ["Liver", "Lungs", "Heart", "Kidney"], "a": 2, "e": "The heart is a muscular pump that circulates blood through the vessels."}, {"q": "Which organs filter blood and produce urine?", "o": ["Lungs", "Kidneys", "Pancreas", "Stomach"], "a": 1, "e": "Kidneys remove wastes and regulate water and ion balance as they form urine."}, {"q": "What is the functional unit of the kidney?", "o": ["Neuron", "Alveolus", "Nephron", "Villus"], "a": 2, "e": "Each nephron filters blood and modifies the filtrate to form urine."}, {"q": "Where does most nutrient absorption occur in the digestive system?", "o": ["Stomach", "Small intestine", "Large intestine", "Oesophagus"], "a": 1, "e": "The small intestine has a large surface area, including villi, for nutrient absorption."}, {"q": "Which enzyme begins the digestion of starch in the mouth?", "o": ["Pepsin", "Amylase", "Lipase", "Trypsin"], "a": 1, "e": "Salivary amylase begins breaking starch into smaller carbohydrate molecules."}, {"q": "Which organ produces bile?", "o": ["Gallbladder", "Liver", "Pancreas", "Small intestine"], "a": 1, "e": "The liver produces bile; the gallbladder stores and concentrates it."}, {"q": "What is the main role of the alveoli in the lungs?", "o": ["Pump blood", "Exchange gases", "Make red blood cells", "Digest food"], "a": 1, "e": "Alveoli provide a thin, moist surface for oxygen and carbon dioxide diffusion."}, {"q": "Which part of a neuron receives signals from other cells?", "o": ["Axon terminal", "Dendrite", "Myelin sheath", "Axon"], "a": 1, "e": "Dendrites receive incoming signals and carry them toward the cell body."}, {"q": "Which system coordinates rapid responses to stimuli?", "o": ["Digestive system", "Nervous system", "Skeletal system", "Excretory system"], "a": 1, "e": "The nervous system uses electrical and chemical signals for rapid coordination."}, {"q": "Which hormone helps lower blood glucose concentration?", "o": ["Adrenaline", "Insulin", "Thyroxine", "Glucagon"], "a": 1, "e": "Insulin promotes glucose uptake and storage, lowering blood glucose."}, {"q": "Which gland produces thyroxine?", "o": ["Thyroid", "Pituitary", "Adrenal", "Pancreas"], "a": 0, "e": "The thyroid gland produces thyroxine, which helps regulate metabolic rate."}, {"q": "What is the usual number of chromosomes in a human body cell?", "o": ["23", "44", "46", "48"], "a": 2, "e": "Most human somatic cells contain 46 chromosomes arranged in 23 pairs."}, {"q": "What is the term for different forms of the same gene?", "o": ["Alleles", "Gametes", "Tissues", "Enzymes"], "a": 0, "e": "Alleles are alternative versions of a gene at the same locus."}, {"q": "Which process produces gametes with half the usual chromosome number?", "o": ["Mitosis", "Meiosis", "Budding", "Binary fission"], "a": 1, "e": "Meiosis reduces chromosome number and creates genetic variation in gametes."}, {"q": "Which genotype is heterozygous?", "o": ["AA", "aa", "Aa", "XX"], "a": 2, "e": "A heterozygous individual has two different alleles of a gene."}, {"q": "In a simple dominant-recessive pattern, which allele is expressed in a heterozygote?", "o": ["Only the recessive allele", "The dominant allele", "Neither allele", "Both always equally"], "a": 1, "e": "A dominant allele determines the phenotype in a heterozygote in complete dominance."}, {"q": "What is natural selection?", "o": ["Organisms choosing their traits", "Individuals with advantageous heritable traits leaving more offspring", "All organisms changing in the same way", "Traits appearing because they are needed"], "a": 1, "e": "Natural selection changes trait frequencies when heritable differences affect reproductive success."}, {"q": "Which term describes the variety of life in an area?", "o": ["Biodiversity", "Biomass", "Population density", "Succession"], "a": 0, "e": "Biodiversity includes variation among genes, species and ecosystems."}, {"q": "What is the primary source of energy for most ecosystems?", "o": ["The Moon", "The Sun", "Soil minerals", "Wind"], "a": 1, "e": "Most food chains begin with producers that capture energy from sunlight."}, {"q": "Which organisms convert atmospheric nitrogen into usable nitrogen compounds?", "o": ["Nitrogen-fixing bacteria", "Viruses", "Mosses", "Earthworms"], "a": 0, "e": "Certain bacteria convert nitrogen gas into ammonia or related compounds."}, {"q": "What is the role of decomposers in an ecosystem?", "o": ["Make sunlight", "Recycle nutrients from dead material", "Stop energy flow", "Produce all oxygen"], "a": 1, "e": "Decomposers break down organic matter and return nutrients to the environment."}, {"q": "Which level of organization includes organisms of different species living together?", "o": ["Population", "Community", "Organ", "Species"], "a": 1, "e": "A community consists of populations of different species in the same area."}, {"q": "What is the relationship in which both species benefit?", "o": ["Parasitism", "Competition", "Mutualism", "Predation"], "a": 2, "e": "In mutualism, both interacting species gain a benefit."}, {"q": "Which plant tissue transports water and mineral ions from roots?", "o": ["Phloem", "Xylem", "Epidermis", "Cambium"], "a": 1, "e": "Xylem transports water and dissolved minerals, mainly upward from the roots."}, {"q": "Which plant tissue transports sugars made during photosynthesis?", "o": ["Xylem", "Phloem", "Cortex", "Cuticle"], "a": 1, "e": "Phloem translocates sugars and other organic substances around the plant."}, {"q": "What is transpiration?", "o": ["Absorption of minerals by roots", "Loss of water vapour from plant surfaces", "Production of glucose", "Growth toward light"], "a": 1, "e": "Transpiration is the loss of water vapour, mainly through stomata in leaves."}, {"q": "Which plant structure controls gas exchange and water loss in leaves?", "o": ["Stomata", "Root cap", "Petal", "Seed coat"], "a": 0, "e": "Stomata are pores whose guard cells regulate opening and closing."}, {"q": "What is the main function of roots?", "o": ["Absorb water and minerals and anchor the plant", "Produce pollen", "Capture insects in all plants", "Release seeds"], "a": 0, "e": "Roots anchor plants and absorb water and mineral ions from the soil."}, {"q": "Which molecule is the immediate energy currency of cells?", "o": ["DNA", "ATP", "Cellulose", "Oxygen"], "a": 1, "e": "ATP transfers usable energy to many cellular processes."}, {"q": "What is an enzyme?", "o": ["A biological catalyst", "A type of vitamin only", "A genetic code", "A cell organelle"], "a": 0, "e": "Enzymes speed up biochemical reactions by lowering activation energy."}, {"q": "How can very high temperatures affect many enzymes?", "o": ["Always make them work faster", "Denature their active sites", "Turn them into DNA", "Have no effect"], "a": 1, "e": "High temperatures can disrupt an enzyme's structure and change its active site."}, {"q": "Which nutrient is the body's main readily available energy source?", "o": ["Carbohydrate", "Mineral salts", "Water", "Vitamins"], "a": 0, "e": "Carbohydrates are commonly broken down to provide glucose for cellular respiration."}, {"q": "Which vitamin is important for normal blood clotting?", "o": ["Vitamin A", "Vitamin C", "Vitamin K", "Vitamin D"], "a": 2, "e": "Vitamin K is needed to make several proteins involved in blood clotting."}, {"q": "Which mineral is needed to make haemoglobin?", "o": ["Iron", "Iodine", "Calcium", "Sodium"], "a": 0, "e": "Iron is part of the haem group in haemoglobin, which binds oxygen."}, {"q": "What is the main function of the skeleton?", "o": ["Make digestive enzymes", "Support and protect the body", "Exchange respiratory gases", "Filter blood"], "a": 1, "e": "The skeleton supports the body, protects organs and works with muscles for movement."}, {"q": "Which type of joint allows movement in many directions at the shoulder?", "o": ["Hinge joint", "Ball-and-socket joint", "Fixed joint", "Pivot joint"], "a": 1, "e": "The shoulder's ball-and-socket joint permits movement in several planes."}, {"q": "Which cells are primarily responsible for producing antibodies?", "o": ["Red blood cells", "B lymphocytes", "Platelets", "Muscle cells"], "a": 1, "e": "Activated B lymphocytes can develop into plasma cells that secrete antibodies."}, {"q": "What is vaccination designed to do?", "o": ["Cause the disease in everyone", "Prepare immune memory against a pathogen", "Replace white blood cells", "Remove all microbes from the body"], "a": 1, "e": "Vaccines expose the immune system to safe forms or components of an antigen to build immune memory."}, {"q": "Which pathogen type can reproduce only inside living host cells?", "o": ["Virus", "Alga", "Mushroom", "Protozoan"], "a": 0, "e": "Viruses rely on host-cell machinery to make new virus particles."}, {"q": "What is the role of antibiotics?", "o": ["Treat bacterial infections", "Treat every viral infection", "Kill all human cells", "Prevent all allergies"], "a": 0, "e": "Antibiotics act against bacteria; they do not treat viral infections."}, {"q": "Which term describes the maintenance of a stable internal environment?", "o": ["Homeostasis", "Evolution", "Fertilization", "Pollination"], "a": 0, "e": "Homeostasis keeps internal conditions, such as temperature and glucose, within suitable ranges."}];
+const list = document.getElementById('questions');
+const timerEl = document.getElementById('timer');
+const progressEl = document.getElementById('progress');
+const resultEl = document.getElementById('result');
+const submitBtn = document.getElementById('submit');
+const retakeBtn = document.getElementById('retake');
+let remaining = 15 * 60, interval = null, submitted = false;
+
+function render() {
+  list.innerHTML = '';
+  questions.forEach((item, i) => {
+    const card = document.createElement('section');
+    card.className = 'card';
+    card.id = `question-${i}`;
+    const heading = document.createElement('p');
+    heading.className = 'qhead';
+    heading.innerHTML = `<span class="num">${i+1}.</span> ${item.q}`;
+    card.appendChild(heading);
+    item.o.forEach((option, j) => {
+      const label = document.createElement('label');
+      label.className = 'option';
+      const radio = document.createElement('input');
+      radio.type = 'radio'; radio.name = `q${i}`; radio.value = j;
+      radio.addEventListener('change', updateProgress);
+      const span = document.createElement('span');
+      span.textContent = `${String.fromCharCode(65+j)}. ${option}`;
+      label.append(radio, span); card.appendChild(label);
+    });
+    const feedback = document.createElement('div');
+    feedback.className = 'feedback'; feedback.id = `feedback-${i}`;
+    card.appendChild(feedback); list.appendChild(card);
+  });
+  updateProgress();
+}
+function updateProgress() {
+  const count = document.querySelectorAll('input[type=radio]:checked').length;
+  progressEl.textContent = `Answered: ${count} / ${questions.length}`;
+}
+function displayTime() {
+  const mins = Math.floor(remaining / 60), secs = remaining % 60;
+  timerEl.textContent = `${String(mins).padStart(2,'0')}:${String(secs).padStart(2,'0')}`;
+}
+function startTimer() {
+  clearInterval(interval); remaining = 900; displayTime();
+  interval = setInterval(() => {
+    if (submitted) return;
+    remaining--; displayTime();
+    if (remaining <= 0) { clearInterval(interval); submitTest(true); }
+  }, 1000);
+}
+function submitTest(auto=false) {
+  if (submitted) return;
+  submitted = true; clearInterval(interval);
+  let score = 0, answered = 0;
+  questions.forEach((item, i) => {
+    const chosen = document.querySelector(`input[name="q${i}"]:checked`);
+    if (chosen) answered++;
+    const selected = chosen ? Number(chosen.value) : -1;
+    const card = document.getElementById(`question-${i}`);
+    const labels = card.querySelectorAll('.option');
+    labels.forEach((label, j) => {
+      label.querySelector('input').disabled = true;
+      if (j === item.a) label.classList.add('correct');
+      if (j === selected && selected !== item.a) label.classList.add('wrong');
+    });
+    if (selected === item.a) score++;
+    const feedback = document.getElementById(`feedback-${i}`);
+    const title = selected === item.a ? 'Correct' : (selected === -1 ? 'Not answered' : 'Incorrect');
+    feedback.innerHTML = `<strong>${title} — Correct answer: ${String.fromCharCode(65+item.a)}. ${item.o[item.a]}</strong>${item.e}`;
+    feedback.classList.add('show');
+  });
+  document.getElementById('score').textContent = `Your score: ${score} / ${questions.length}`;
+  document.getElementById('summary').textContent = `${answered} answered · ${questions.length-answered} unanswered · ${Math.round(score/questions.length*100)}%${auto ? ' · Time is up.' : ''}`;
+  resultEl.style.display = 'block'; submitBtn.disabled = true; retakeBtn.style.display = 'inline-block';
+  resultEl.scrollIntoView({behavior:'smooth', block:'start'});
+}
+function retake() {
+  submitted = false; submitBtn.disabled = false;
+  resultEl.style.display = 'none'; retakeBtn.style.display = 'none';
+  render(); startTimer(); window.scrollTo({top:0, behavior:'smooth'});
+}
+submitBtn.addEventListener('click', () => submitTest(false));
+retakeBtn.addEventListener('click', retake);
+render(); startTimer();
+</script>
 </body>
 </html>
