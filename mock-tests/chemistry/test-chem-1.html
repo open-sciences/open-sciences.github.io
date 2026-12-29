@@ -1,63 +1,159 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
-    <title>Thermodynamics Mock Test</title>
+
     <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Thermodynamics Mock Test</title>
+
+    <link rel="stylesheet" href="../css/style_mock.css">
+
 </head>
 
 <body>
 
-<h2>Chemistry Mock Test: Thermodynamics</h2>
+    <div class="header">
 
-<form id="quiz">
+        <div>
+            <h2>⚗️ Chemistry Mock Test</h2>
 
-    <div class="q">
-        <strong>1. For a spontaneous process at constant T and P, Gibbs free energy change is:</strong>
+            <div class="test-info">
+                Thermodynamics & Equilibrium Drill
+            </div>
 
-        <label><input type="radio" name="q1" value="a"> Positive</label>
-        <label><input type="radio" name="q1" value="b"> Negative</label>
-        <label><input type="radio" name="q1" value="c"> Zero</label>
+            <div class="test-info">
+                3 Questions | 5 Minutes
+            </div>
+        </div>
+
+        <div class="timer-box">
+            Time: <span id="timer">05:00</span>
+        </div>
+
     </div>
 
-    <div class="q">
-        <strong>2. An exothermic reaction has:</strong>
 
-        <label><input type="radio" name="q2" value="a"> ΔH < 0</label>
-        <label><input type="radio" name="q2" value="b"> ΔH > 0</label>
-        <label><input type="radio" name="q2" value="c"> ΔH = 0</label>
-    </div>
+    <form id="quiz">
 
-    <div class="q">
-        <strong>3. What happens to entropy when water freezes?</strong>
+        <!-- QUESTION 1 -->
 
-        <label><input type="radio" name="q3" value="a"> Increases</label>
-        <label><input type="radio" name="q3" value="b"> Decreases</label>
-        <label><input type="radio" name="q3" value="c"> Remains unchanged</label>
-    </div>
+        <div class="q">
 
-    <button type="button" id="submitBtn">
-        Submit Answers
-    </button>
+            <strong>
+                1. For a spontaneous process at constant T and P,
+                Gibbs free energy change (ΔG) is:
+            </strong>
 
-</form>
+            <label>
+                <input type="radio" name="q1" value="a">
+                Positive (ΔG > 0)
+            </label>
 
-<div id="res" style="display:none"></div>
+            <label>
+                <input type="radio" name="q1" value="b">
+                Negative (ΔG < 0)
+            </label>
 
-<script type="module">
-    import { gradeQuiz } from '../js/quiz.js';
+            <label>
+                <input type="radio" name="q1" value="c">
+                Zero (ΔG = 0)
+            </label>
 
-    const answers = {
-        q1: 'b',
-        q2: 'a',
-        q3: 'b'
-    };
+        </div>
 
-    document.getElementById('submitBtn')
-        .addEventListener('click', () => {
-            gradeQuiz(answers);
+
+        <!-- QUESTION 2 -->
+
+        <div class="q">
+
+            <strong>
+                2. An exothermic reaction has:
+            </strong>
+
+            <label>
+                <input type="radio" name="q2" value="a">
+                ΔH < 0
+            </label>
+
+            <label>
+                <input type="radio" name="q2" value="b">
+                ΔH > 0
+            </label>
+
+            <label>
+                <input type="radio" name="q2" value="c">
+                ΔH = 0
+            </label>
+
+        </div>
+
+
+        <!-- QUESTION 3 -->
+
+        <div class="q">
+
+            <strong>
+                3. What happens to entropy (S) when liquid
+                water freezes into ice?
+            </strong>
+
+            <label>
+                <input type="radio" name="q3" value="a">
+                Increases
+            </label>
+
+            <label>
+                <input type="radio" name="q3" value="b">
+                Decreases
+            </label>
+
+            <label>
+                <input type="radio" name="q3" value="c">
+                Remains unchanged
+            </label>
+
+        </div>
+
+
+        <button type="button" id="submitBtn">
+            Submit Answers
+        </button>
+
+    </form>
+
+
+    <div id="res"></div>
+
+
+    <!-- IMPORT COMMON JS ENGINE -->
+
+    <script type="module">
+
+        import { startQuiz } from "../js/quiz.js";
+
+        startQuiz({
+
+            duration: 5,
+
+            negativeMarking: 0,
+
+            answers: {
+
+                q1: "b",
+                q2: "a",
+                q3: "b"
+
+            }
+
         });
-</script>
+
+    </script>
 
 </body>
+
 </html>
