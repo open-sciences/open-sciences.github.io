@@ -242,7 +242,7 @@ function closeTestModal(){ const m=document.getElementById('test-modal'); m.clas
 function handleContactSubmit(e){
   e.preventDefault();
   const text=[...e.target.querySelectorAll('input,select,textarea')].map(x=>x.value).join('\n');
-  location.href='mailto:you@example.com?subject=Open%20Science%20enquiry&body='+encodeURIComponent(text);
+  location.href='mailto:openscience.official@gmail.com?subject=Open%20Science%20enquiry&body='+encodeURIComponent(text);
 }
 const page=document.body.dataset.page, current=location.hash.slice(1);
 document.querySelectorAll('.nav-btn,.mobile-nav-btn').forEach(b=>{ if(b.dataset.nav===page) b.classList.add('text-teal-600','font-semibold'); });
